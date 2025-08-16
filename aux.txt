@@ -1,0 +1,5 @@
+git init
+git remote add origin https://github.com/Joao-Gabriel-Meneses/hackaton.git
+git add .
+git commit -m "API backend"
+git push -u origin main
