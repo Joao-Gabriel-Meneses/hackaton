@@ -1,20 +1,15 @@
-import express from "express";
-import cors from "cors";
-
-
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const pool = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-// permitir o domínio do frontend (Vercel)
+
+// ✅ Permitir apenas o frontend hospedado no Vercel
 app.use(cors({
   origin: "https://website-infinity.vercel.app"
 }));
-
-// ou liberar para todos (cuidado em produção)
-app.use(cors());
 
 const allowedTables = ['cursos', 'depoimentos', 'login', 'top', 'contato'];
 
@@ -43,7 +38,7 @@ app.get('/:table/:id', async (req, res) => {
     if (!data) return res.status(404).json({ error: 'Registro não encontrado' });
     res.json(data);
   } catch (err) {
-    console.error(err);
+    console.error("❌ Erro no servidor:", err);
     res.status(500).json({ error: 'Erro no servidor' });
   }
 });
@@ -61,11 +56,11 @@ app.get('/:table/:id/:field', async (req, res) => {
     if (!data) return res.status(404).json({ error: 'Registro ou campo não encontrado' });
     res.json(data);
   } catch (err) {
-    console.error(err);
+    console.error("❌ Erro no servidor:", err);
     res.status(500).json({ error: 'Erro no servidor' });
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`API rodando em http://localhost:${PORT}`);
+  console.log(`✅ API rodando na porta ${PORT}`);
 });
