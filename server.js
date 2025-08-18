@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3000;
 
 // ✅ Permitir apenas o frontend hospedado no Vercel
 app.use(cors({
-  origin: "https://website-infinity.vercel.app"
+  origin: "https://infinityschool.vercel.app"
 }));
 
 const allowedTables = ['cursos', 'depoimentos', 'login', 'top', 'contato'];
