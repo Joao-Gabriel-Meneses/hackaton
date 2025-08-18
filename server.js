@@ -1,5 +1,6 @@
+import express from "express";
 import cors from "cors";
-app.use(cors());
+
 
 require('dotenv').config();
 const express = require('express');
@@ -7,6 +8,13 @@ const pool = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+// permitir o domínio do frontend (Vercel)
+app.use(cors({
+  origin: "https://website-infinity.vercel.app"
+}));
+
+// ou liberar para todos (cuidado em produção)
+app.use(cors());
 
 const allowedTables = ['cursos', 'depoimentos', 'login', 'top', 'contato'];
 
